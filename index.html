@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Night | Portfolio</title>
+<!--
+  HOW TO EDIT
+  1. Replace anything in [square brackets].
+  2. Change colors in the :root block below.
+  3. Status: use class="badge open" or class="badge closed".
+  4. Copy a whole <article class="card">...</article> to add a project.
+  5. Images: put these files in the same folder as this page:
+     avatar.png (square), background.png, cover1.png, cover2.png,
+     wip1.png, wip2.png (covers are 16:9, e.g. 1920x1080).
+     A placeholder shows until the file is there.
+-->
+<style>
+  :root {
+    --bg: #0f1117;
+    --panel: rgba(24, 27, 36, .75);
+    --line: #2a2f3d;
+    --text: #eceef4;
+    --muted: #9aa1b4;
+    --accent: #7c8cff;
+    --green: #4ade80;
+    --red: #f87171;
+    --yellow: #facc15;
+    --glass: rgba(15, 17, 23, .65);
+    --blur: 14px;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    line-height: 1.6;
+  }
+  a { color: var(--accent); }
+  .wrap { max-width: 960px; margin: 0 auto; padding: 0 20px; }
+
+  nav {
+    position: sticky; top: 0; z-index: 10;
+    background: var(--bg);
+    border-bottom: 1px solid var(--line);
+  }
+  nav .wrap {
+    display: flex; flex-wrap: wrap; gap: 8px 22px;
+    align-items: center; padding-top: 14px; padding-bottom: 14px;
+  }
+  nav strong { margin-right: auto; }
+  nav a { color: var(--muted); text-decoration: none; font-size: .95rem; }
+  nav a:hover, nav a:focus-visible { color: var(--text); }
+
+  header { padding: 80px 0 40px; }
+  h1 { font-size: clamp(2.2rem, 7vw, 3.8rem); line-height: 1.1; }
+  h1 span { color: var(--accent); }
+  header p { color: var(--muted); max-width: 540px; margin: 16px 0 26px; }
+
+  .btn {
+    display: inline-block; padding: 10px 20px; margin: 0 8px 8px 0;
+    border-radius: 8px; border: 1px solid var(--accent);
+    text-decoration: none; font-weight: 600;
+  }
+  .btn.solid { background: var(--accent); color: var(--bg); }
+
+  section { padding: 56px 0; border-top: 1px solid var(--line); scroll-margin-top: 80px; }
+  h2 { font-size: 1.7rem; margin-bottom: 22px; }
+
+  .grid { display: grid; gap: 18px; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
+  .card {
+    background: var(--panel); border: 1px solid var(--line);
+    border-radius: 12px; padding: 20px;
+  }
+  .card h3 { margin-bottom: 6px; }
+  .card p, .card li { color: var(--muted); }
+  .card ul { padding-left: 18px; margin: 10px 0; }
+
+  .tags { display: flex; flex-wrap: wrap; gap: 6px; margin: 12px 0; }
+  .tag {
+    font-size: .8rem; padding: 2px 10px;
+    border: 1px solid var(--line); border-radius: 99px; color: var(--muted);
+  }
+
+  .badge {
+    display: inline-block; font-size: .8rem; font-weight: 700;
+    padding: 3px 12px; border-radius: 99px; border: 1px solid; margin-bottom: 12px;
+  }
+  .badge.open { color: var(--green); }
+  .badge.closed { color: var(--red); }
+  .badge.wip { color: var(--yellow); }
+
+  progress { width: 100%; height: 10px; margin-top: 12px; accent-color: var(--accent); }
+
+  ol.terms { padding-left: 20px; }
+  ol.terms li { margin-bottom: 14px; color: var(--muted); }
+  ol.terms strong { color: var(--text); }
+
+  footer { border-top: 1px solid var(--line); padding: 30px 0; color: var(--muted); font-size: .9rem; }
+
+  /* BACKGROUND: put background.png next to this file */
+  body::before {
+    content: ""; position: fixed; inset: 0; z-index: -1;
+    background: url("background.png") center / cover,
+      radial-gradient(circle at 15% 20%, #4c3fd1 0, transparent 45%),
+      radial-gradient(circle at 85% 70%, #0e7c86 0, transparent 45%),
+      var(--bg);
+  }
+
+  /* BLURRED FOREGROUND: change --blur and --glass to adjust */
+  main.wrap {
+    margin-top: 28px; margin-bottom: 28px; padding: 0 28px;
+    background: var(--glass);
+    -webkit-backdrop-filter: blur(var(--blur)); backdrop-filter: blur(var(--blur));
+    border: 1px solid var(--line); border-radius: 20px;
+  }
+  main.wrap { width: calc(100% - 24px); }
+  nav, footer {
+    background: var(--glass);
+    -webkit-backdrop-filter: blur(var(--blur)); backdrop-filter: blur(var(--blur));
+  }
+
+  .avatar, .cover { position: relative; overflow: hidden; display: flex; align-items: center; justify-content: center; color: var(--muted); }
+  .avatar img, .cover img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .avatar { width: 140px; height: 140px; border-radius: 50%; border: 3px solid var(--accent); background: var(--panel); margin-bottom: 20px; font-size: .85rem; }
+  .cover { aspect-ratio: 16 / 9; border: 1px dashed var(--line); border-radius: 8px; margin-bottom: 14px; }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <strong>Night</strong>
+    <a href="#about">About</a>
+    <a href="#games">Games</a>
+    <a href="#status">Status</a>
+    <a href="#wip">W.I.P</a>
+    <a href="#tos">Terms</a>
+  </div>
+</nav>
+
+<main class="wrap">
+
+  <header>
+    <div class="avatar"><span>Avatar</span><img src="avatar.png" alt="Profile picture" onerror="this.remove()"></div>
+    <h1>Hi, I'm <span>Night</span></h1>
+    <p>I am a Roblox scripter. I make random games.</p>
+    <a class="btn solid" href="#games">View my work</a>
+    <a class="btn" href="#status">Work with me</a>
+  </header>
+
+  <section id="about">
+    <h2>About</h2>
+    <div class="grid">
+      <div class="card">
+        <h3>Who I am</h3>
+        <p><strong>Roblox:</strong> <a href="#">@Alexa_BoyzCupcake</a></p>
+        <p>I am a scripter with ~2.5 years of experience. I enjoy making the most random stuff I can think in my head.</p>
+      </div>
+      <div class="card">
+        <h3>Skills</h3>
+        <div class="tags">
+          <span class="tag">Luau scripting</span>
+          <span class="tag">Building</span>
+          <span class="tag">Modeling</span>
+          <span class="tag">UI design</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="games">
+    <h2>Games / Experiences</h2>
+    <div class="grid">
+      <article class="card">
+        <div class="cover"><span>Game cover</span><img src="cover1.png" alt="Cover of game 1" onerror="this.remove()"></div>
+        <h3>obby into the unknown</h3>
+        <p>OITU is a game where you jump through obstacles and avoid entities that try to annihilate you. The game is heavily inspired by BCBRSIAO by Robobrane.</p>
+        <div class="tags">
+          <span class="tag">Scripter</span>
+          <span class="tag">~1,000 visits</span>
+        </div>
+        <a href="#">Play on Roblox</a>
+      </article>
+
+      <article class="card">
+        <div class="cover"><span>Game cover</span><img src="cover2.png" alt="Cover of game 2" onerror="this.remove()"></div>
+        <h3>[Game Title 2]</h3>
+        <p>[One or two sentences about the game.]</p>
+        <div class="tags">
+          <span class="tag">[Your role]</span>
+          <span class="tag">[Year]</span>
+        </div>
+        <a href="#">Play on Roblox</a>
+      </article>
+    </div>
+  </section>
+
+  <section id="status">
+    <h2>Status</h2>
+    <div class="grid">
+      <div class="card">
+        <span class="badge closed">CLOSED</span>
+        <h3>For Hire</h3>
+        <p>Services I offer:</p>
+        <ul>
+          <li>5 Robux from Scripting</li>
+        </ul>
+        <p>Payment: Robux<br>Turnaround: </p>
+      </div>
+      <div class="card">
+        <span class="badge closed">CLOSED</span>
+        <h3>Hiring</h3>
+        <p>Roles I'm looking for:</p>
+        <ul>
+          <li>Modeler (passionate)</li>
+          <li>[Role] ([pay or percentage])</li>
+        </ul>
+        <p>To apply, send examples of past work and availability.</p>
+      </div>
+    </div>
+    <p style="margin-top:22px">Contact: <strong>@alexa_boyzcupcake</strong></p>
+  </section>
+
+  <section id="wip">
+    <h2>Work In Progress</h2>
+    <div class="grid">
+      <article class="card">
+        <div class="cover"><span>Game cover</span><img src="wip1.png" alt="Cover of project 1" onerror="this.remove()"></div>
+        <span class="badge wip">IN DEVELOPMENT</span>
+        <h3>DELTARUNE: Rewritten</h3>
+        <p>D:R is a super unfinished game based off of DELTARUNE by Toby Fox if it was made in an alternate universe in Roblox.</p>
+        <progress value="60" max="100" aria-label="Progress">60%</progress>
+        <p>2% complete</p>
+      </article>
+    </div>
+  </section>
+
+  <section id="tos">
+    <h2>Terms of Service</h2>
+    <ol class="terms">
+      <li><strong>No stealing.</strong> Do not copy, re-upload, resell, or redistribute my work, including games, place files, builds, scripts, models, UI, art, and this portfolio's content, without my written permission.</li>
+      <li><strong>No impersonating.</strong> Do not pretend to be me, use my name or avatar to mislead others, or create fake accounts or portfolios in my name.</li>
+      <li><strong>No false credit.</strong> Do not claim my work as your own, but you don't have to give me credit.</li>
+      <li><strong>Commissions.</strong> Price, deadline, payment schedule, usage rights, and refunds are agreed in writing before work starts.</li>
+      <li><strong>Violations.</strong> I may refuse service, end a project, and report stolen work or impersonation to Roblox or the platform involved.</li>
+    </ol>
+    <p style="color:var(--muted)">Last updated: December 28, 2026</p>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">&copy; 2026 Night. All rights reserved.</div>
+</footer>
+
+</body>
+</html>
